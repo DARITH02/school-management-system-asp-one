@@ -1,0 +1,9 @@
+﻿@model School.Application.Classes.DTOs.ClasseDto
+
+<select>
+    @foreach (var t in ViewBag.Teacher)
+    {
+    <option>@t.Name</option>
+        
+    }
+</select>

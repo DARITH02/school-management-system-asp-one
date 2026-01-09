@@ -1,0 +1,821 @@
+﻿
+<div class="content-wrapper">
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4 fade-in">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card border-start border-primary border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">Total Students</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">1,247</div>
+                            <small class="text-success">
+                                <i class="fas fa-arrow-up me-1"></i>12% from last month
+                                <span class="ms-2 badge bg-success bg-opacity-10 text-success">
+                                    <i class="fas fa-user-plus me-1"></i>+42
+                                </span>
+                            </small>
+                        </div>
+                        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-primary" style="width: 85%"></div>
+                        </div>
+                        <small class="text-muted">85% capacity</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card border-start border-success border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">Total Teachers</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">68</div>
+                            <small class="text-success">
+                                <i class="fas fa-arrow-up me-1"></i>5% from last month
+                                <span class="ms-2 badge bg-success bg-opacity-10 text-success">
+                                    <i class="fas fa-user-plus me-1"></i>+3
+                                </span>
+                            </small>
+                        </div>
+                        <div class="stat-icon bg-success bg-opacity-10 text-success">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-success" style="width: 90%"></div>
+                        </div>
+                        <small class="text-muted">90% staff utilization</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card border-start border-info border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">Total Classes</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">24</div>
+                            <small class="text-muted">
+                                <i class="fas fa-building me-1"></i>Grades 1-6
+                                <span class="ms-2 badge bg-info bg-opacity-10 text-info">
+                                    6 grades
+                                </span>
+                            </small>
+                        </div>
+                        <div class="stat-icon bg-info bg-opacity-10 text-info">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-info" style="width: 80%"></div>
+                        </div>
+                        <small class="text-muted">4 classrooms available</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card border-start border-warning border-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-xs fw-bold text-warning text-uppercase mb-1">Attendance Today</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800">94.5%</div>
+                            <small class="text-muted">
+                                1,178 / 1,247 present
+                                <span class="ms-2 badge bg-warning bg-opacity-10 text-warning">
+                                    <i class="fas fa-clock me-1"></i>Live
+                                </span>
+                            </small>
+                        </div>
+                        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-warning" style="width: 94.5%"></div>
+                        </div>
+                        <small class="text-muted">+2.3% from yesterday</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts and Activity -->
+    <div class="row g-4 mb-4 fade-in" style="animation-delay: 0.1s">
+        <!-- Attendance Chart -->
+        <div class="col-lg-8">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold">Attendance Overview</h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-outline-primary btn-sm time-range active" data-range="7">
+                            <i class="fas fa-calendar-week me-1"></i>7 Days
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-sm time-range" data-range="30">
+                            <i class="fas fa-calendar-alt me-1"></i>30 Days
+                        </button>
+                        <button type="button" class="btn btn-outline-primary btn-sm time-range" data-range="month">
+                            <i class="fas fa-chart-bar me-1"></i>Monthly
+                        </button>
+                    </div>
+                </div>
+                <div style="height: 300px; position: relative;">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+                <div class="mt-4">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="text-xs text-muted mb-1">Avg Daily Attendance</div>
+                            <div class="h4 fw-bold text-success">94.8%</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-xs text-muted mb-1">Peak Attendance</div>
+                            <div class="h4 fw-bold text-primary">97.2%</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-xs text-muted mb-1">Lowest Attendance</div>
+                            <div class="h4 fw-bold text-warning">91.5%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="col-lg-4">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold">Recent Activities</h5>
+                    <button class="btn btn-link btn-sm text-primary p-0">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon bg-success bg-opacity-10 text-success">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div class="fw-bold d-flex justify-content-between">
+                                    <span>New Student Enrolled</span>
+                                    <small class="text-muted">2h ago</small>
+                                </div>
+                                <small class="text-muted">John Smith - Grade 3A</small>
+                                <div class="mt-2">
+                                    <span class="badge bg-success bg-opacity-10 text-success">Registration</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon bg-primary bg-opacity-10 text-primary">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div class="fw-bold d-flex justify-content-between">
+                                    <span>Exam Scheduled</span>
+                                    <small class="text-muted">5h ago</small>
+                                </div>
+                                <small class="text-muted">Math - Grade 5 (Term 1)</small>
+                                <div class="mt-2">
+                                    <span class="badge bg-primary bg-opacity-10 text-primary">Academics</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon bg-warning bg-opacity-10 text-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div class="fw-bold d-flex justify-content-between">
+                                    <span>Low Attendance Alert</span>
+                                    <small class="text-muted">1d ago</small>
+                                </div>
+                                <small class="text-muted">Grade 4B - 78% attendance</small>
+                                <div class="mt-2">
+                                    <span class="badge bg-warning bg-opacity-10 text-warning">Alert</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon bg-info bg-opacity-10 text-info">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="flex-fill">
+                                <div class="fw-bold d-flex justify-content-between">
+                                    <span>Top Performer</span>
+                                    <small class="text-muted">2d ago</small>
+                                </div>
+                                <small class="text-muted">Sarah Johnson - 98% avg</small>
+                                <div class="mt-2">
+                                    <span class="badge bg-info bg-opacity-10 text-info">Achievement</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-history me-1"></i>View All Activities
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grade Performance & Upcoming Exams -->
+    <div class="row g-4 mb-4 fade-in" style="animation-delay: 0.2s">
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold">Grade Performance - Term 1</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-link btn-sm text-muted p-0" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-download me-2"></i>Export</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-filter me-2"></i>Filter</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grade-progress">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                <span>Grade 1</span>
+                            </div>
+                            <span class="fw-bold text-primary">85%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-primary" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-info me-2"></i>
+                                <span>Grade 2</span>
+                            </div>
+                            <span class="fw-bold text-info">78%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-info" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-success me-2"></i>
+                                <span>Grade 3</span>
+                            </div>
+                            <span class="fw-bold text-success">92%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-success" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-warning me-2"></i>
+                                <span>Grade 4</span>
+                            </div>
+                            <span class="fw-bold text-warning">88%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-warning" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-danger me-2"></i>
+                                <span>Grade 5</span>
+                            </div>
+                            <span class="fw-bold text-danger">81%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar bg-danger" style="width: 81%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-0">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <i class="fas fa-graduation-cap text-secondary me-2"></i>
+                                <span>Grade 6</span>
+                            </div>
+                            <span class="fw-bold text-secondary">90%</span>
+                        </div>
+                        <div class="progress progress-sm">
+                            <div class="progress-bar" style="background: linear-gradient(90deg, #6c757d, #495057); width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 text-center">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Overall school performance: 86%
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold">Upcoming Exams</h5>
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-plus me-1"></i>Add Exam
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Subject</th>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="subject-icon bg-primary bg-opacity-10 text-primary rounded p-2 me-2">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Mathematics</div>
+                                        <small class="text-muted">Term 1 Final</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-primary">Grade 5A</span></td>
+                            <td>
+                                <div class="fw-bold">Dec 25, 2024</div>
+                                <small class="text-muted">9:00 AM</small>
+                            </td>
+                            <td><span class="badge bg-success">Scheduled</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="subject-icon bg-success bg-opacity-10 text-success rounded p-2 me-2">
+                                        <i class="fas fa-book"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">English</div>
+                                        <small class="text-muted">Literature Test</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-success">Grade 4B</span></td>
+                            <td>
+                                <div class="fw-bold">Dec 26, 2024</div>
+                                <small class="text-muted">10:30 AM</small>
+                            </td>
+                            <td><span class="badge bg-success">Scheduled</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="subject-icon bg-danger bg-opacity-10 text-danger rounded p-2 me-2">
+                                        <i class="fas fa-flask"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Science</div>
+                                        <small class="text-muted">Practical Exam</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-danger">Grade 6A</span></td>
+                            <td>
+                                <div class="fw-bold">Dec 27, 2024</div>
+                                <small class="text-muted">1:00 PM</small>
+                            </td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="subject-icon bg-info bg-opacity-10 text-info rounded p-2 me-2">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">Geography</div>
+                                        <small class="text-muted">Map Reading</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-info">Grade 3A</span></td>
+                            <td>
+                                <div class="fw-bold">Dec 28, 2024</div>
+                                <small class="text-muted">11:00 AM</small>
+                            </td>
+                            <td><span class="badge bg-success">Scheduled</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-calendar-alt me-1"></i>View Calendar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Students Table -->
+    <div class="row g-4 fade-in" style="animation-delay: 0.3s">
+        <div class="col-12">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0 fw-bold">Recently Enrolled Students</h5>
+                    <div>
+                        <button class="btn btn-primary btn-sm me-2">
+                            <i class="fas fa-plus me-1"></i>Add Student
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-download me-1"></i>Export
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Parent</th>
+                            <th>Enrollment Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="row-updated">
+                            <td class="fw-bold">#STU001</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=John+Smith&background=3498db&color=fff"
+                                         class="rounded-circle me-2" width="40" height="40">
+                                    <div>
+                                        <div class="fw-bold">John Smith</div>
+                                        <small class="text-muted">
+                                            <i class="fas fa-venus-mars me-1"></i>Male
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-primary me-2">3A</span>
+                                    <small class="text-muted">Grade 3</small>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Robert Smith</div>
+                                <small class="text-muted">Father</small>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Dec 15, 2024</div>
+                                <small class="text-muted">2 days ago</small>
+                            </td>
+                            <td>
+                                    <span class="badge bg-success d-inline-flex align-items-center">
+                                        <i class="fas fa-check-circle me-1"></i>Active
+                                    </span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" title="Profile">
+                                        <i class="fas fa-user"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">#STU002</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=Emma+Johnson&background=e74c3c&color=fff"
+                                         class="rounded-circle me-2" width="40" height="40">
+                                    <div>
+                                        <div class="fw-bold">Emma Johnson</div>
+                                        <small class="text-muted">
+                                            <i class="fas fa-venus me-1"></i>Female
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-success me-2">5B</span>
+                                    <small class="text-muted">Grade 5</small>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Michael Johnson</div>
+                                <small class="text-muted">Father</small>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Dec 18, 2024</div>
+                                <small class="text-muted">5 days ago</small>
+                            </td>
+                            <td>
+                                    <span class="badge bg-success d-inline-flex align-items-center">
+                                        <i class="fas fa-check-circle me-1"></i>Active
+                                    </span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" title="Profile">
+                                        <i class="fas fa-user"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">#STU003</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=David+Lee&background=2ecc71&color=fff"
+                                         class="rounded-circle me-2" width="40" height="40">
+                                    <div>
+                                        <div class="fw-bold">David Lee</div>
+                                        <small class="text-muted">
+                                            <i class="fas fa-mars me-1"></i>Male
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-info me-2">2A</span>
+                                    <small class="text-muted">Grade 2</small>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Sarah Lee</div>
+                                <small class="text-muted">Mother</small>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Dec 20, 2024</div>
+                                <small class="text-muted">1 week ago</small>
+                            </td>
+                            <td>
+                                    <span class="badge bg-success d-inline-flex align-items-center">
+                                        <i class="fas fa-check-circle me-1"></i>Active
+                                    </span>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-outline-success" title="Profile">
+                                        <i class="fas fa-user"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <small class="text-muted">Showing 3 of 1,247 students</small>
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-users me-1"></i>View All Students
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Chart Initialization
+    document.addEventListener('DOMContentLoaded', function() {
+        // Attendance Chart
+        const ctx = document.getElementById('attendanceChart').getContext('2d');
+
+        const attendanceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                datasets: [{
+                    label: 'Attendance Rate',
+                    data: [95, 96, 93, 94, 92, 90],
+                    borderColor: '#3498db',
+                    backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#3498db',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#ffffff',
+                        borderColor: '#3498db',
+                        borderWidth: 1,
+                        callbacks: {
+                            label: function(context) {
+                                return `Attendance: ${context.parsed.y}%`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 85,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            },
+                            color: '#6c757d'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: '#6c757d'
+                        }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+
+        // Time Range Toggle
+        const timeRangeButtons = document.querySelectorAll('.time-range');
+        timeRangeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const range = this.dataset.range;
+
+                // Update active button
+                timeRangeButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update chart data based on range
+                let labels, data;
+                switch(range) {
+                    case '7':
+                        labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+                        data = [95, 96, 93, 94, 92, 90, 91];
+                        break;
+                    case '30':
+                        labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                        data = [94, 95, 93, 96];
+                        break;
+                    case 'month':
+                        labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+                        data = [92, 93, 94, 95, 96, 97];
+                        break;
+                }
+
+                attendanceChart.data.labels = labels;
+                attendanceChart.data.datasets[0].data = data;
+                attendanceChart.update();
+            });
+        });
+
+        // Progress bar animations
+        const progressBars = document.querySelectorAll('.progress-bar');
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 100);
+        });
+
+        // Animate stats cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            // Simulate data update
+            const attendanceData = attendanceChart.data.datasets[0].data;
+            const newValue = Math.floor(Math.random() * 6) + 90; // Random value between 90-95
+            attendanceData.push(newValue);
+            attendanceData.shift();
+
+            const labels = attendanceChart.data.labels;
+            labels.push('Now');
+            labels.shift();
+
+            attendanceChart.update('none');
+        }, 30000);
+
+        // Row highlight animation
+        const updatedRow = document.querySelector('.row-updated');
+        if (updatedRow) {
+            setTimeout(() => {
+                updatedRow.classList.remove('row-updated');
+            }, 2000);
+        }
+
+        // Stats counter animation
+        const statsCards = document.querySelectorAll('.stat-card .h5');
+        statsCards.forEach(card => {
+            const value = parseInt(card.textContent);
+            let start = 0;
+            const duration = 1500;
+            const step = Math.ceil(value / (duration / 16));
+
+            const counter = setInterval(() => {
+                start += step;
+                if (start >= value) {
+                    card.textContent = value.toLocaleString();
+                    clearInterval(counter);
+                } else {
+                    card.textContent = start.toLocaleString();
+                }
+            }, 16);
+        });
+    });
+</script>

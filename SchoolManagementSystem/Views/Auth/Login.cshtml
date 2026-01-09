@@ -1,0 +1,129 @@
+﻿@model School.Application.Users.Dtos.LoginUserDto
+@{
+Layout = "_AuthLayout";
+}
+
+<div class="auth-container">
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+    }
+
+    <div class="login-box">
+        <div class="glass-card">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h1>EduPortal</h1>
+                <p>School Management System</p>
+            </div>
+            <span asp-validation-for="Email" class="error-text"></span>
+            <!-- Email/Password login -->
+            <form method="post" asp-action="Login" id="loginForm">
+                <div class="input-group">
+                    <label asp-for="Email" class="input-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input
+                            asp-for="Email"
+                            type="email"
+                            class="form-input"
+                            placeholder="student@school.edu"
+                            autofocus
+                        />
+                    </div>
+               
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Password" class="input-label">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input
+                            asp-for="Password"
+                            type="password"
+                            class="form-input password-input"
+                            placeholder="Enter your password"
+                            id="passwordField"
+                        />
+                        <button
+                            type="button"
+                            class="password-toggle-btn"
+                            onclick="togglePassword()"
+                            id="toggleBtn"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="error-text"></span>
+                </div>
+
+                <div class="remember-row">
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe" class="custom-check" />
+                        <label for="rememberMe" class="checkbox-label">Keep me signed in</label>
+                    </div>
+                    <a asp-page="/forgot-password" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In
+                </button>
+            </form>
+
+            <!-- OR Divider -->
+            @*<div class="divider">
+                <span>OR</span>
+            </div>
+
+            <!-- Google Login -->
+            <a href="/signin-google" class="google-btn">
+                <i class="fab fa-google"></i> Sign in with Google
+            </a>*@
+
+            <div class="login-footer">
+                <p class="footer-text">Don't have an account?</p>
+                <a asp-action="Register" asp-controller="Auth" class="register-link">Create new account →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    function togglePassword() {
+        const field = document.getElementById('passwordField');
+        const btn = document.getElementById('toggleBtn');
+        const icon = btn.querySelector('i');
+
+        if (field.type === 'password') {
+            field.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            field.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const btn = this.querySelector('.submit-btn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+        btn.disabled = true;
+    });
+
+    window.addEventListener('load', function() {
+        document.querySelector('input[autofocus]')?.focus();
+    });
+</script>
+}

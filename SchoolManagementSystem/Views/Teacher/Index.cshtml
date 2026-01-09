@@ -1,0 +1,371 @@
+﻿
+    <!-- Page Header -->
+    <div class="page-header shadow-sm text-black">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="header-title fade-in">
+                        <i class="fas fa-chalkboard-teacher me-3"></i>Teachers Management
+                    </h1>
+                    <p class="header-subtitle fade-in">
+                        Manage teaching staff, view profiles, and handle assignments efficiently. 
+                        Keep track of all faculty members in one centralized dashboard.
+                    </p>
+                </div>
+                <div class="col-2  mt-4 ">
+                    <a asp-action="Create" asp-controller="Teacher" class="btn btn-primary fade-in" style="border-radius: 12px; font-weight: 600;">
+                        <i class="fas fa-plus me-2"></i> Add New 
+                    </a>
+                </div>
+                <div class="col-2 mt-4">
+                    
+                <button class="btn btn-primary" onclick="openAssignClassModal()">
+                    Assign Class
+                </button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <a asp-controller="Teacher"
+       asp-action="Update"
+       asp-route-id="5"
+       class="btn btn-warning">
+        Edit
+    </a>
+
+    <!-- Statistics Section -->
+    <div class="container-fluid mb-5 mt-4 fade-in">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stats-card stats-card-1">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>42</h3>
+                    <p>Total Teachers</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card stats-card-2">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 id="teacher-new">5</h3>
+                    <p>New This Month</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card stats-card-3">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>18</h3>
+                    <p>Subjects Taught</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card stats-card-4">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>38</h3>
+                    <p>Active Today</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <div class="main-container fade-in">
+            <!-- Search and Filter Section -->
+            <div class="search-container">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-6">
+                        <div class="position-relative d-flex align-items-center input-group">
+                            <span class="d-block input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text"
+                                   id="searchInput"
+                                   class="form-control shadow-sm"
+                                   placeholder="Search teachers by name, subject, or email...">
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select search-box" id="subjectFilter">
+                            <option value="">All Subjects</option>
+                            @*
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Science">Science</option>
+                            <option value="English">English</option>*@
+                        </select>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-sort"></i></span>
+                            <select class="form-select search-box shadow-sm" id="sortSelect">
+                                <option value="">Default</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="hireDate">Sort by Hire Date</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+              
+            </div>
+
+            <!-- Teachers Grid -->
+            <div class="row mt-2 gy-4" id="teachersGrid">
+                <!-- Teacher Card 1 -->
+                @*
+                <div class="col-lg-4 col-md-6">
+                    <div class="teacher-card">
+                        <div class="teacher-header">
+                            <div class="teacher-avatar">JS</div>
+                            <div class="teacher-name">John Smith</div>
+                            <div class="teacher-id">ID: TCH001</div>
+                        </div>
+                        <div class="teacher-body">
+                            <div class="teacher-info-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>john.smith@school.edu</span>
+                            </div>
+                            <div class="teacher-info-item">
+                                <i class="fas fa-phone"></i>
+                                <span>(555) 010-1001</span>
+                            </div>
+                            <div class="teacher-info-item">
+                                <i class="fas fa-book"></i>
+                                <div>
+                                    <div>Mathematics</div>
+                                    <span class="subject-badge">Algebra & Calculus</span>
+                                </div>
+                            </div>
+                            <div class="teacher-info-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div>
+                                    <div>Hired</div>
+                                    <span class="hire-date">August 15, 2018</span>
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="action-btn action-btn-view">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                                <button class="action-btn action-btn-edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-btn action-btn-delete">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                *@
+
+            </div>
+
+            <!-- Pagination -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <!-- generated by jQuery -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Edit Parent Modal -->
+<div class="modal fade" id="editTeacherModal" tabindex="-1" aria-labelledby="editTeacherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-custom">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit me-2"></i>
+                    Edit Parent
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body-custom">
+                <form id="updateTeacherForm">
+                    @Html.AntiForgeryToken()
+                    <input type="text" readonly="readonly" id="editId" name="editId" />
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Teacher ID</label>
+                            <input type="text" readonly="readonly"  name="editTeacherId" id="editTeacherId" class="form-control-custom d-block" >
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Full Name *</label>
+                            <input type="text" name="editName" id="editName" class="form-control-custom d-block" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Email Address *</label>
+                            <input type="email" id="editEmail" class="form-control-custom d-block" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Phone Number *</label>
+                            <input type="tel" id="editPhone" class="form-control-custom d-block" required>
+                        </div>
+                    
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Subjectspecialization</label>
+                            <select class="form-control-custom d-block" id="editSubject">
+
+                                <option value="Khmer Language">Khmer Language</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="English">English</option>
+                                <option value="Science">Science</option>
+                                <option value="Social Studies">Social Studies</option>
+                                <option value="Civics & Moral Education">Civics & Moral Education</option>
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/master
+                                <option value="Physical Education">Physical Education</option>
+                                <option value="Art">Art</option>
+                                <option value="Music">Music</option>
+                                <option value="Computer Studies">Computer Studies</option>
+
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold mb-2">Hiring Date</label>
+                            <input type="date" name="editHireDate" id="editHireDate" class="form-control-custom d-block" />
+                        </div>
+                        <h2 class="text-primary">Class Info</h2>
+<<<<<<< HEAD
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Grade Level</label>
+                            <select class="form-control-custom d-block" id="editGradeLevel">
+                                <option value="">--- Select Grade ---</option>
+                                <option value="1">Grade Level 1</option>
+                                <option value="2">Grade Level 2</option>
+                                <option value="3">Grade Level 3</option>
+                                <option value="4">Grade Level 4</option>
+                                <option value="5">Grade Level 5</option>
+                                <option value="6">Grade Level 6</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold mb-2">Section</label>
+                            <select class="form-control-custom d-block" id="editSectionId">
+                                <option value="">--- Select Section ---</option>
+                                <option value="A">Morning</option>
+                                <option value="B">Evening</option>
+                            </select>
+                        </div>
+=======
+>>>>>>> origin/master
+                    </div>
+                    <div class="modal-footer-custom">
+                        <button type="button" class="btn btn-secondary btn-custom" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </button>
+                        <button type="submit"  class="btn btn-primary-custom btn-custom" >
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+           
+        </div>
+    </div>
+</div>
+
+
+    
+    
+
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+
+        // Filter button functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Teacher card click functionality
+        document.querySelectorAll('.teacher-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('.action-btn')) {
+                    // Navigate to teacher details page
+                    console.log('View teacher details');
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const teacherCards = document.querySelectorAll('.teacher-card');
+            
+            teacherCards.forEach(card => {
+                const teacherName = card.querySelector('.teacher-name').textContent.toLowerCase();
+                const teacherSubject = card.querySelector('.subject-badge').textContent.toLowerCase();
+                const teacherEmail = card.querySelector('.teacher-info-item:nth-child(1) span').textContent.toLowerCase();
+                
+                if (teacherName.includes(searchTerm) || 
+                    teacherSubject.includes(searchTerm) || 
+                    teacherEmail.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Add fade-in animation to elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all teacher cards
+        document.querySelectorAll('.teacher-card').forEach(card => {
+            observer.observe(card);
+        });
+
+     /*   function openTeacherModal() {
+            ModalManager.openModal('@Url.Action("AssignmentForm", "Teacher")', {
+                title: 'Teacher Assignment',
+                onSubmit: function($modal) {
+                    // CSRF token is automatically included
+                    ModalManager.submitForm('@Url.Action("Assign", "Teacher")', $modal);
+                }
+            });
+        }*/
+
+
+
+    </script>

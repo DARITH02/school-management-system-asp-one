@@ -1,0 +1,65 @@
+﻿@model School.Application.Teachers.Dtos.CreateTeacherDto
+ 
+
+
+<div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2><i class="fas fa-user-tie"></i> Teacher Registration</h2>
+                <p>Please fill in the teacher information below</p>
+            </div>
+            <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Teacher ID</label>
+                    <input asp-for="TeacherId"
+                           class="form-control"
+                           value="@ViewBag.TeacherId"
+                           readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter fullname ..." />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" placeholder="Enter email ..." />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input asp-for="Phone" class="form-control" placeholder="Enter phone ..." />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Subject</label>
+                    <select asp-for="SubjectSpecialization" class="form-select">
+                        <option value="" hidden="hidden">-- Select Subject --</option>
+                        <option>Mathematics</option>
+                        <option>English</option>
+                        <option>Science</option>
+                        <option>Computer Science</option>
+                    </select>
+                    <span asp-validation-for="SubjectSpecialization" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Hire Date</label>
+                    <input asp-for="HireDate" class="form-control" type="date" />
+                    <span asp-validation-for="HireDate" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+
+            @section Scripts {
+                <partial name="_ValidationScriptsPartial" />
+            }
+        </div>
+    </div>

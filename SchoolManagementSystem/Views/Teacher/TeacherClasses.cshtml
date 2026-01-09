@@ -1,0 +1,21 @@
+﻿@model School.Application.Teachers.Dtos.TeachersDto
+
+<h2>@Model.Name's Classes</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Grade Level</th>
+        <th>Section</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model.Classes)
+    {
+        <tr>
+            <td>@c.GradeLevel</td>
+            <td>@c.SectionId</td>
+        </tr>
+    }
+    </tbody>
+</table>

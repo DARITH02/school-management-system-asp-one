@@ -1,0 +1,15 @@
+D:\Coding\C#\SchoolManagementSystem\School.Application\bin\Debug\net8.0\School.Application.deps.json
+D:\Coding\C#\SchoolManagementSystem\School.Application\bin\Debug\net8.0\School.Application.dll
+D:\Coding\C#\SchoolManagementSystem\School.Application\bin\Debug\net8.0\School.Application.pdb
+D:\Coding\C#\SchoolManagementSystem\School.Application\bin\Debug\net8.0\School.Domain.dll
+D:\Coding\C#\SchoolManagementSystem\School.Application\bin\Debug\net8.0\School.Domain.pdb
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.csproj.AssemblyReference.cache
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.AssemblyInfoInputs.cache
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.AssemblyInfo.cs
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.csproj.CoreCompileInputs.cache
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.A.0288516A.Up2Date
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.dll
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\refint\School.Application.dll
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\School.Application.pdb
+D:\Coding\C#\SchoolManagementSystem\School.Application\obj\Debug\net8.0\ref\School.Application.dll

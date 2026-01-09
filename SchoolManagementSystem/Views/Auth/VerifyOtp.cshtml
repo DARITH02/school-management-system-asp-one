@@ -1,0 +1,437 @@
+﻿@model School.Application.Users.Dtos.VerifyOtpDto
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Verify OTP";
+    var email = ViewBag.Email ?? Model?.Email;
+}
+
+<div class="auth-container">
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="verify-otp-box">
+        <div class="glass-card">
+            <!-- Brand / Header -->
+            <div class="brand">
+                <div class="brand-icon otp-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1 style="color: whitesmoke">Verify Your Email</h1>
+                @if (!string.IsNullOrEmpty(email))
+                {
+                    <div class="email-display pulse">
+                        <i class="fas fa-envelope"></i>
+                        <span>Verification code sent to: <strong>@email</strong></span>
+                    </div>
+                }
+                <p class="instruction">Enter the 6-digit code sent to your email</p>
+            </div>
+
+            <!-- OTP Verification Form -->
+            <form asp-action="VerifyOtp" method="post" id="verifyOtpForm" class="otp-form">
+                @Html.AntiForgeryToken()
+                
+                <!-- Hidden email field -->
+                <input type="hidden" asp-for="Email" value="@email" />
+
+                <!-- Validation Messages -->
+                <div class="validation-container" style="color: #0b5ed7">
+                    @if (ViewData.ModelState[""]?.Errors.Any() == true)
+                    {
+                        <div class="alert alert-danger shake">
+                            <i class="fas fa-exclamation-circle"></i>
+                            @foreach (var error in ViewData.ModelState[""].Errors)
+                            {
+                                <span>@error.ErrorMessage</span>
+                            }
+                        </div>
+                    }
+                    
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success slide-in">
+                            <i class="fas fa-check-circle"></i>
+                            @TempData["Success"]
+                        </div>
+                    }
+                    
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger shake">
+                            <i class="fas fa-times-circle"></i>
+                            @TempData["Error"]
+                        </div>
+                    }
+                </div>
+
+                <!-- OTP Input -->
+                <div class="otp-input-group">
+                    <div class="otp-container" id="otpContainer">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="0" 
+                               onkeyup="moveToNext(this, 0)" onkeydown="handleOtpKeyDown(event, 0)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                        <input type="text" class="otp-digit" maxlength="1" data-index="1" 
+                               onkeyup="moveToNext(this, 1)" onkeydown="handleOtpKeyDown(event, 1)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                        <input type="text" class="otp-digit" maxlength="1" data-index="2" 
+                               onkeyup="moveToNext(this, 2)" onkeydown="handleOtpKeyDown(event, 2)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                        <input type="text" class="otp-digit" maxlength="1" data-index="3" 
+                               onkeyup="moveToNext(this, 3)" onkeydown="handleOtpKeyDown(event, 3)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                        <input type="text" class="otp-digit" maxlength="1" data-index="4" 
+                               onkeyup="moveToNext(this, 4)" onkeydown="handleOtpKeyDown(event, 4)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                        <input type="text" class="otp-digit" maxlength="1" data-index="5" 
+                               onkeyup="moveToNext(this, 5)" onkeydown="handleOtpKeyDown(event, 5)" 
+                               onfocus="highlightDigit(this)" onblur="unhighlightDigit(this)" />
+                    </div>
+                    
+                    <!-- Hidden field to store the complete OTP -->
+                    <input type="hidden" asp-for="Otp" id="completeOtp" />
+                    
+                    <!-- Validation message -->
+                    <div class="validation-message" style="color: green">
+                        <span asp-validation-for="Otp" class="error-text"></span>
+                        <span class="success-text"><i class="fas fa-check"></i> Complete</span>
+                    </div>
+                </div>
+
+                <!-- Timer for resend -->
+                <div class="timer-group glow">
+                    <div class="timer-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <p id="timerText">Code expires in: <span id="countdown">02:00</span></p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="submit" class="verify-btn ripple-effect" id="verifyBtn" disabled>
+                        <span class="btn-text">
+                            <i class="fas fa-shield-check"></i> Verify & Continue
+                        </span>
+                        <span class="btn-loader">
+                            <div class="spinner"></div>
+                            Verifying...
+                        </span>
+                    </button>
+                    
+                    <!-- Resend OTP Button -->
+                    <div class="resend-section">
+                        <p class="resend-text">Didn't receive the code?</p>
+                        <form asp-action="ResendOtp" method="post" class="resend-form">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="email" value="@email" />
+                            <button type="submit" class="resend-btn ripple-effect" id="resendBtn" disabled>
+                                <i class="fas fa-redo"></i>
+                                <span id="resendText">Resend OTP (2:00)</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Help Tips -->
+                <div class="help-section">
+                    <div class="help-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Helpful Tips:</span>
+                    </div>
+                    <ul class="help-list">
+                        <li class="help-item fade-in" style="--delay: 0.1s">
+                            <i class="fas fa-search"></i>
+                            <span>Check your spam or junk folder</span>
+                        </li>
+                        <li class="help-item fade-in" style="--delay: 0.2s">
+                            <i class="fas fa-envelope-open"></i>
+                            <span>Make sure you entered the correct email</span>
+                        </li>
+                        <li class="help-item fade-in" style="--delay: 0.3s">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Wait for timer to expire before resending</span>
+                        </li>
+                        <li class="help-item fade-in" style="--delay: 0.4s">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Try refreshing your email app</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer -->
+                <div class="verify-footer">
+                    <div class="back-to-login">
+                        <a asp-action="Login" class="back-link hover-underline">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Back to Login</span>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupOtpInputs();
+            startResendTimer();
+            
+            // Focus first OTP input with animation
+            setTimeout(() => {
+                const firstInput = document.querySelector('.otp-digit');
+                if (firstInput) {
+                    firstInput.focus();
+                    highlightDigit(firstInput);
+                }
+            }, 500);
+            
+            // Setup form submission
+            setupFormSubmission();
+        });
+
+        function setupOtpInputs() {
+            const otpInputs = document.querySelectorAll('.otp-digit');
+            const completeOtpField = document.getElementById('completeOtp');
+            const verifyBtn = document.getElementById('verifyBtn');
+            
+            otpInputs.forEach(input => {
+                input.addEventListener('input', function(e) {
+                    // Only allow numbers
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                    
+                    const index = parseInt(this.dataset.index);
+                    
+                    // Add filled class
+                    if (this.value) {
+                        this.classList.add('filled');
+                        this.classList.remove('error');
+                    } else {
+                        this.classList.remove('filled');
+                    }
+                    
+                    // If input has value and not last, move to next
+                    if (this.value && index < otpInputs.length - 1) {
+                        setTimeout(() => {
+                            otpInputs[index + 1].focus();
+                            highlightDigit(otpInputs[index + 1]);
+                        }, 50);
+                    }
+                    
+                    updateCompleteOtp();
+                });
+                
+                input.addEventListener('paste', function(e) {
+                    e.preventDefault();
+                    const pasteData = e.clipboardData.getData('text').replace(/[^0-9]/g, '');
+                    if (pasteData.length === 6) {
+                        pasteData.split('').forEach((char, idx) => {
+                            if (otpInputs[idx]) {
+                                otpInputs[idx].value = char;
+                                otpInputs[idx].classList.add('filled');
+                            }
+                        });
+                        updateCompleteOtp();
+                        verifyBtn.focus();
+                    }
+                });
+            });
+            
+            function updateCompleteOtp() {
+                let otp = '';
+                otpInputs.forEach(input => {
+                    otp += input.value || '';
+                });
+                completeOtpField.value = otp;
+                
+                // Enable verify button only if all 6 digits are entered
+                const isComplete = otp.length === 6;
+                verifyBtn.disabled = !isComplete;
+                
+                // Update validation message
+                const successText = document.querySelector('.success-text');
+                if (successText) {
+                    successText.style.display = isComplete ? 'inline-flex' : 'none';
+                }
+            }
+        }
+        
+        function highlightDigit(input) {
+            input.parentElement.style.transform = 'scale(1.05)';
+            input.style.transform = 'translateY(-4px) scale(1.05)';
+        }
+        
+        function unhighlightDigit(input) {
+            input.parentElement.style.transform = 'scale(1)';
+            input.style.transform = 'translateY(0) scale(1)';
+        }
+        
+        function moveToNext(input, index) {
+            if (input.value.length === 1 && index < 5) {
+                const nextInput = document.querySelector(`.otp-digit[data-index="${index + 1}"]`);
+                if (nextInput) {
+                    setTimeout(() => {
+                        nextInput.focus();
+                        highlightDigit(nextInput);
+                    }, 10);
+                }
+            }
+        }
+        
+        function handleOtpKeyDown(event, index) {
+            const otpInputs = document.querySelectorAll('.otp-digit');
+            
+            // Handle backspace
+            if (event.key === 'Backspace' || event.key === 'Delete') {
+                event.preventDefault();
+                if (!otpInputs[index].value && index > 0) {
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = '';
+                    otpInputs[index - 1].classList.remove('filled');
+                    highlightDigit(otpInputs[index - 1]);
+                } else if (otpInputs[index].value) {
+                    otpInputs[index].value = '';
+                    otpInputs[index].classList.remove('filled');
+                }
+                
+                // Update the hidden field
+                updateCompleteOtp();
+            }
+            
+            // Handle arrow keys
+            if (event.key === 'ArrowLeft' && index > 0) {
+                otpInputs[index - 1].focus();
+                highlightDigit(otpInputs[index - 1]);
+            }
+            if (event.key === 'ArrowRight' && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+                highlightDigit(otpInputs[index + 1]);
+            }
+        }
+        
+        function startResendTimer() {
+            let timeLeft = 120; // 2 minutes in seconds
+            const countdownElement = document.getElementById('countdown');
+            const resendBtn = document.getElementById('resendBtn');
+            const resendText = document.getElementById('resendText');
+            
+            const timer = setInterval(function() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                countdownElement.textContent = timeString;
+                
+                if (resendText) {
+                    resendText.textContent = `Resend OTP (${timeString})`;
+                }
+                
+                timeLeft--;
+                
+                if (timeLeft < 0) {
+                    clearInterval(timer);
+                    countdownElement.textContent = '00:00';
+                    resendBtn.disabled = false;
+                    if (resendText) {
+                        resendText.textContent = 'Resend OTP Now';
+                    }
+                    resendBtn.classList.add('ready');
+                }
+            }, 1000);
+        }
+        
+        function setupFormSubmission() {
+            const form = document.getElementById('verifyOtpForm');
+            const verifyBtn = document.getElementById('verifyBtn');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const otpInputs = document.querySelectorAll('.otp-digit');
+                    let allFilled = true;
+                    
+                    otpInputs.forEach(input => {
+                        if (!input.value) allFilled = false;
+                    });
+                    
+                    if (!allFilled) {
+                        e.preventDefault();
+                        // Show error on empty inputs
+                        otpInputs.forEach(input => {
+                            if (!input.value) {
+                                input.classList.add('error');
+                                input.classList.remove('filled');
+                            }
+                        });
+                        return false;
+                    }
+                    
+                    // Show loading state
+                    verifyBtn.classList.add('loading');
+                    verifyBtn.disabled = true;
+                    
+                    return true;
+                });
+            }
+            
+            // Auto-submit when all 6 digits are entered (with delay for animation)
+            document.addEventListener('input', function(e) {
+                if (e.target.classList.contains('otp-digit')) {
+                    const otpInputs = document.querySelectorAll('.otp-digit');
+                    let allFilled = true;
+                    otpInputs.forEach(input => {
+                        if (!input.value) allFilled = false;
+                    });
+                    
+                    if (allFilled) {
+                        // Visual feedback before auto-submit
+                        verifyBtn.classList.add('pulse');
+                        setTimeout(() => {
+                            verifyBtn.classList.remove('pulse');
+                            // Auto-submit after 1 second
+                            setTimeout(() => {
+                                if (verifyBtn.disabled === false) {
+                                    verifyBtn.click();
+                                }
+                            }, 1000);
+                        }, 300);
+                    }
+                }
+            });
+        }
+        
+        // Add ripple effect
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.ripple-effect')) {
+                const btn = e.target.closest('.ripple-effect');
+                const ripple = document.createElement('span');
+                const rect = btn.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.7);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                `;
+                
+                btn.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            }
+        });
+    </script>
+}

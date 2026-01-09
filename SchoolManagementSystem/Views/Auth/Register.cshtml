@@ -1,0 +1,461 @@
+﻿@model School.Application.Users.Dtos.CreateUserDto
+@{
+    ViewData["Title"] = "Register";
+    Layout = "_AuthLayout";
+}
+
+<div class="auth-container">
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="register-box">
+        <div class="glass-card">
+            <!-- Brand / Header -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Join EduPortal - School Management System</p>
+            </div>
+
+            <!-- Show validation summary -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger " style="color: red;list-style: none;margin-bottom: 20px" role="alert">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                </div>
+            }
+
+            <!-- Show success message if any -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <!-- Registration Form -->
+            <form asp-action="Register" method="post" id="registerForm">
+                @Html.AntiForgeryToken()
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label asp-for="Username" class="input-label">Username *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input asp-for="Username" class="form-control form-input" 
+                               placeholder="Choose a unique username" autofocus />
+                    </div>
+                    <span asp-validation-for="Username" class="text-danger error-text"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label asp-for="Email" class="input-label">Email Address *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input asp-for="Email" class="form-control form-input" 
+                               placeholder="student@school.edu" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger error-text"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label asp-for="Password" class="input-label">Password *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input asp-for="Password" type="password" 
+                               class="form-control form-input password-input" 
+                               id="passwordField" 
+                               placeholder="Create a strong password (min 8 characters)" />
+                        <button type="button" class="password-toggle-btn" id="toggleBtn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength mt-2">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="strength-text small mt-1" id="strengthText"></div>
+                    <span asp-validation-for="Password" class="text-danger error-text"></span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label class="input-label">Confirm Password *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" class="form-control form-input" 
+                               id="confirmPasswordField" 
+                               placeholder="Confirm your password" />
+                        <button type="button" class="password-toggle-btn" id="toggleConfirmBtn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span id="confirmPasswordError" class="text-danger error-text" style="display: none;"></span>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label asp-for="Role" class="input-label">Register As *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-tag input-icon"></i>
+                        <select asp-for="Role" class="form-control form-select">
+                            <option value="">-- Select Role --</option>
+                            <option value="Student">Student</option>
+                            <option value="User">User</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Parent">Parent</option>
+                            <option value="Admin">Administrator</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="Role" class="text-danger error-text"></span>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="form-group form-check mt-3">
+                    <input type="checkbox" class="form-check-input custom-check" 
+                           id="terms" required />
+                    <label class="form-check-label terms-label" for="terms">
+                        I agree to the <a href="#" class="terms-link" data-toggle="modal" data-target="#termsModal">Terms of Service</a> 
+                        and <a href="#" class="terms-link" data-toggle="modal" data-target="#privacyModal">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-block submit-btn mt-3" 
+                        id="submitBtn" disabled>
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <!-- Loading Spinner -->
+                <div class="loading-spinner text-center mt-2" id="loadingSpinner" style="display: none;">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <span class="ml-2">Creating account...</span>
+                </div>
+            </form>
+
+         
+
+            <!-- Google Login -->
+            @*<div class="social-login text-center">
+                <p class="mb-3">Or register with:</p>
+                <div class="google-login">
+                    <div id="googleSignInButton"></div>
+                </div>
+            </div>*@
+
+            <!-- Footer -->
+            <div class="register-footer text-center mt-4">
+                <p class="mb-2">Already have an account?</p>
+                <a asp-action="Login" asp-controller="Auth" class="btn btn-outline-primary login-link">
+                    <i class="fas fa-sign-in-alt"></i> Sign in instead
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize form state
+            let formValid = false;
+            let passwordStrength = 0;
+            
+            // Password strength checker
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                
+                if (password.length >= 8) strength++;
+                if (password.length >= 12) strength++; // Extra point for longer passwords
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                return Math.min(strength, 5); // Max 5 levels
+            }
+            
+            // Update password strength meter
+            function updatePasswordStrength() {
+                const password = $('#passwordField').val();
+                const strength = checkPasswordStrength(password);
+                passwordStrength = strength;
+                
+                const $strengthBar = $('#strengthBar');
+                const $strengthText = $('#strengthText');
+                
+                let color = '#ff6b6b';
+                let text = 'Very Weak';
+                let width = '20%';
+                
+                switch(strength) {
+                    case 1:
+                        color = '#ff6b6b';
+                        text = 'Weak';
+                        width = '20%';
+                        break;
+                    case 2:
+                        color = '#ffa94d';
+                        text = 'Fair';
+                        width = '40%';
+                        break;
+                    case 3:
+                        color = '#ffd43b';
+                        text = 'Good';
+                        width = '60%';
+                        break;
+                    case 4:
+                        color = '#51cf66';
+                        text = 'Strong';
+                        width = '80%';
+                        break;
+                    case 5:
+                        color = '#2f9e44';
+                        text = 'Very Strong';
+                        width = '100%';
+                        break;
+                    default:
+                        color = '#ff6b6b';
+                        text = 'Very Weak';
+                        width = '10%';
+                }
+                
+                $strengthBar.css({
+                    'width': width,
+                    'background-color': color
+                });
+                
+                $strengthText.text(text).css('color', color);
+                
+                // Update input border
+                if (password.length > 0) {
+                    $('#passwordField').removeClass('error success')
+                        .addClass(strength >= 3 ? 'success' : 'error');
+                } else {
+                    $('#passwordField').removeClass('error success');
+                }
+                
+                validateForm();
+            }
+            
+            // Toggle password visibility
+            function togglePasswordVisibility(fieldId, buttonId) {
+                $(buttonId).on('click', function() {
+                    const $field = $(fieldId);
+                    const $icon = $(this).find('i');
+                    
+                    if ($field.attr('type') === 'password') {
+                        $field.attr('type', 'text');
+                        $icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                    } else {
+                        $field.attr('type', 'password');
+                        $icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                    }
+                    
+                    // Focus back on the field
+                    $field.focus();
+                });
+            }
+            
+            // Validate password confirmation
+            function validatePasswordConfirmation() {
+                const password = $('#passwordField').val();
+                const confirmPassword = $('#confirmPasswordField').val();
+                const $error = $('#confirmPasswordError');
+                
+                if (confirmPassword.length === 0) {
+                    $error.hide();
+                    $('#confirmPasswordField').removeClass('error success');
+                    return true;
+                }
+                
+                if (password === confirmPassword) {
+                    $error.hide();
+                    $('#confirmPasswordField').removeClass('error').addClass('success');
+                    return true;
+                } else {
+                    $error.text('Passwords do not match').show();
+                    $('#confirmPasswordField').removeClass('success').addClass('error');
+                    return false;
+                }
+            }
+            
+            // Email validation
+            function validateEmail(email) {
+                const re = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+                return re.test(email);
+            }
+            
+            // Validate all form fields
+            function validateForm() {
+                const username = $('#Username').val().trim();
+                const email = $('#Email').val().trim();
+                const password = $('#passwordField').val();
+                const role = $('#Role').val();
+                const termsChecked = $('#terms').is(':checked');
+                const emailValid = validateEmail(email);
+                const passwordValid = passwordStrength >= 3 && password.length >= 8;
+                const confirmValid = validatePasswordConfirmation();
+                
+                // Update field styles
+                $('#Username').toggleClass('success', username.length > 3);
+                $('#Email').toggleClass('success', emailValid).toggleClass('error', email.length > 0 && !emailValid);
+                $('#Role').toggleClass('success', role.length > 0);
+                
+                // Enable/disable submit button
+                formValid = username.length > 3 && 
+                           emailValid && 
+                           passwordValid && 
+                           confirmValid && 
+                           role.length > 0 && 
+                           termsChecked;
+                
+                $('#submitBtn').prop('disabled', !formValid);
+                
+                return formValid;
+            }
+            
+            // Initialize password toggles
+            togglePasswordVisibility('#passwordField', '#toggleBtn');
+            togglePasswordVisibility('#confirmPasswordField', '#toggleConfirmBtn');
+            
+            // Real-time form validation
+            $('#Username, #Email, #passwordField, #confirmPasswordField, #Role, #terms')
+                .on('input change', function() {
+                    if ($(this).is('#passwordField')) {
+                        updatePasswordStrength();
+                    } else if ($(this).is('#confirmPasswordField')) {
+                        validatePasswordConfirmation();
+                    } else if ($(this).is('#terms')) {
+                        // Terms checkbox changed
+                        validateForm();
+                    } else {
+                        // Other fields
+                        validateForm();
+                    }
+                });
+            
+            // Form submission handler
+            $('#registerForm').on('submit', function(e) {
+                if (!validateForm()) {
+                    e.preventDefault();
+                    
+                    // Scroll to first error
+                    const $firstError = $('.error').first();
+                    if ($firstError.length) {
+                        $('html, body').animate({
+                            scrollTop: $firstError.offset().top - 100
+                        }, 500);
+                    }
+                    
+                    return false;
+                }
+                
+                // Show loading state
+                $('#submitBtn').prop('disabled', true);
+                $('#loadingSpinner').show();
+                
+                return true;
+            });
+            
+            // Initialize Google Sign-In
+            function initializeGoogleSignIn() {
+                if (typeof google !== 'undefined') {
+                    google.accounts.id.initialize({
+                        client_id: '@(ViewData["GoogleClientId"] ?? "")',
+                        callback: handleGoogleCredentialResponse,
+                        auto_select: false,
+                        cancel_on_tap_outside: true
+                    });
+                    
+                    google.accounts.id.renderButton(
+                        document.getElementById("googleSignInButton"),
+                        { 
+                            theme: "outline", 
+                            size: "large", 
+                            width: 300,
+                            text: "continue_with",
+                            shape: "pill"
+                        }
+                    );
+                    
+                    // Add Google One Tap if needed
+                    // google.accounts.id.prompt();
+                } else {
+                    // Retry initialization if Google script not loaded yet
+                    setTimeout(initializeGoogleSignIn, 500);
+                }
+            }
+            
+            // Handle Google credential response
+            function handleGoogleCredentialResponse(response) {
+                // Show loading state
+                $('#submitBtn').prop('disabled', true);
+                $('#loadingSpinner').show();
+                
+                // Add a hidden input to the form
+                $('#registerForm').append(
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'idToken',
+                        value: response.credential
+                    })
+                );
+                
+                // Submit the form
+                $('#registerForm').attr('action', '@Url.Action("GoogleLogin", "Auth")');
+                $('#registerForm').submit();
+            }
+            
+            // Start Google Sign-In initialization
+            initializeGoogleSignIn();
+            
+            // Add animation to shapes
+            $('.shape1').css({ 
+                animation: 'float 8s ease-in-out infinite',
+                animationDelay: '0s'
+            });
+            $('.shape2').css({ 
+                animation: 'float 10s ease-in-out infinite',
+                animationDelay: '1s'
+            });
+            $('.shape3').css({ 
+                animation: 'float 12s ease-in-out infinite',
+                animationDelay: '2s'
+            });
+            
+            // Focus on first invalid field on page load
+            const $firstInvalid = $('.input-validation-error').first();
+            if ($firstInvalid.length) {
+                $('html, body').animate({
+                    scrollTop: $firstInvalid.offset().top - 100
+                }, 500);
+            }
+            
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut('slow', function() {
+                    $(this).remove();
+                });
+            }, 5000);
+            
+            // Click to dismiss alerts
+            $('.alert').on('click', function() {
+                $(this).fadeOut('slow', function() {
+                    $(this).remove();
+                });
+            });
+        });
+    </script>
+}

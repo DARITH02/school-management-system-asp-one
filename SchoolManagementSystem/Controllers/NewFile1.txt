@@ -1,0 +1,28 @@
+﻿
+
+
+<form method="get" asp-action="Index">
+    <input type="text" name="search" value="@searchTerm" placeholder="Search parents..." />
+    <button type="submit">Search</button>
+</form>
+
+<table>
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var parent in Model.Items)
+    {
+        <tr>
+            <td>@parent.Name</td>
+            <td>@parent.Email</td>
+            <td>@parent.Phone</td>
+        </tr>
+    }
+    </tbody>
+</table>
+

@@ -1,0 +1,60 @@
+﻿@model School.Application.Teachers.Dtos.TeachersDto
+
+@{
+    ViewData["Title"] = "Update Teacher";
+}
+
+<h2 class="mb-4">Edit Teacher</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<form asp-action="Update" asp-controller="Teacher" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Route Id -->
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label"></label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Subjectspecialization" class="form-label"></label>
+        <input asp-for="Subjectspecialization" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HireDate" class="form-label"></label>
+        <input asp-for="HireDate" type="date" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Teacher
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary ms-2">
+        Cancel
+    </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
